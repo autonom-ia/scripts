@@ -1,0 +1,110 @@
+resources:
+  Resources:
+    ScraperQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: autonomia-scripts-${self:provider.stage}-scraper-queue
+        VisibilityTimeout: 300
+        MessageRetentionPeriod: 86400
+service: autonomia-samsung-scraper
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-domain-manager
+
+custom:
+  # Optional custom domain for API Gateway (HTTP API). Disabled by default.
+  customDomain:
+    enabled: true
+    domainName: scripts.autonomia.site
+    basePath: ''
+    stage: ${opt:stage, 'prod'}
+    certificateId: 'cee74474-da0c-4aba-b9f7-3759e4eddd7e'
+    createRoute53Record: ${param:createRoute53Record, false}
+    endpointType: edge
+    apiType: rest
+
+  # Default Chromium Layer for us-east-1 ARM64 (adjust if you manage your own layer)
+  chromiumLayerArn: arn:aws:lambda:us-east-1:764866452798:layer:chrome-aws-lambda:45
+
+layers:
+  deps:
+    path: layers/deps
+    name: ${self:service}-${self:provider.stage}-deps
+    compatibleRuntimes:
+      - nodejs18.x
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: ${opt:stage, 'prod'}
+  region: us-east-1
+  memorySize: 2048
+  timeout: 120
+  architecture: x86_64
+  logs:
+    httpApi: true
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - sqs:SendMessage
+      Resource:
+        - { 'Fn::GetAtt': [ ScraperQueue, Arn ] }
+    - Effect: Allow
+      Action:
+        - sqs:ReceiveMessage
+        - sqs:DeleteMessage
+        - sqs:GetQueueAttributes
+      Resource:
+        - { 'Fn::GetAtt': [ ScraperQueue, Arn ] }
+  tags:
+    project: autonomia
+    service: samsung-scraper
+    env: ${opt:stage, 'prod'}
+  stackTags:
+    project: autonomia
+    service: samsung-scraper
+    env: ${opt:stage, 'prod'}
+  # REST API will manage CORS per-function (http events)
+
+package:
+  individually: true
+
+functions:
+  enqueueScrape:
+    name: autonomia-scripts-${self:provider.stage}-enqueue
+    handler: src/enqueue.handler
+    environment:
+      QUEUE_URL: { Ref: ScraperQueue }
+    package:
+      patterns:
+        - '!**/*'
+        - 'src/enqueue.js'
+        - 'package.json'
+        - 'package-lock.json'
+    events:
+      - http:
+          path: /samsung/scrape
+          method: post
+          cors: true
+
+  workerScrape:
+    name: autonomia-scripts-${self:provider.stage}-scrapeWorker
+    handler: lambda.handler
+    package:
+      patterns:
+        - '!**/*'
+        - 'lambda.js'
+        - 'src/**'
+        - 'version.json'
+        - 'package.json'
+        - 'package-lock.json'
+    layers:
+      - ${self:custom.chromiumLayerArn}
+      - { Ref: DepsLambdaLayer }
+    events:
+      - sqs:
+          arn: { 'Fn::GetAtt': [ ScraperQueue, Arn ] }
+          batchSize: 1
+          maximumBatchingWindow: 0

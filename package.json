@@ -1,0 +1,25 @@
+{
+  "name": "autonomia-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Automation scripts for autonom.ia (Samsung Endless scraping)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "login": "node src/login.js",
+    "test:scraper": "node src/test-scraper.js",
+    "worker:local": "node -e \"import('dotenv/config'); import('./lambda.js').then(async m => { const event = { Records: [{ body: JSON.stringify({ id: 'local-' + Date.now(), payload: { searchQuery: process.env.SEARCH_QUERY || 'SM-S938BZKKZTO', postalCode: process.env.POSTAL_CODE || '31140450', baseUrl: process.env.ENDLESS_BASE_URL || 'https://endless.samsung.com.br/login-user', callbackUrl: process.env.CALLBACK_URL || 'http://localhost:3000/webhook' } }) }] }; const res = await m.handler(event); console.log(res); }).catch(console.error);\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "puppeteer-core": "^22.13.1",
+    "@sparticuz/chromium": "^123.0.1"
+  },
+  "devDependencies": {
+    "serverless": "^3.40.0",
+    "serverless-domain-manager": "^8.0.0",
+    "puppeteer": "^22.13.1"
+  }
+}

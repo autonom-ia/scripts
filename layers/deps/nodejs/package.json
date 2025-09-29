@@ -1,0 +1,11 @@
+{
+  "name": "autonomia-samsung-scraper-deps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^22.13.1",
+    "@sparticuz/chromium": "^123.0.1",
+    "@aws-sdk/client-sqs": "^3.635.0"
+  }
+}
