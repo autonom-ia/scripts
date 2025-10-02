@@ -271,7 +271,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/autonomia-samsung-scraper/prod/1759152438284-2025-09-29T13:27:18.284Z/enqueueScrape.zip"
+                "S3Key": "serverless/autonomia-samsung-scraper/prod/1759343891783-2025-10-01T18:38:11.783Z/enqueueScrape.zip"
               },
               "Handler": "src/enqueue.handler",
               "Runtime": "nodejs18.x",
@@ -320,7 +320,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/autonomia-samsung-scraper/prod/1759152438284-2025-09-29T13:27:18.284Z/workerScrape.zip"
+                "S3Key": "serverless/autonomia-samsung-scraper/prod/1759343891783-2025-10-01T18:38:11.783Z/workerScrape.zip"
               },
               "Handler": "lambda.handler",
               "Runtime": "nodejs18.x",
@@ -371,14 +371,14 @@
               "CodeSha256": "XYx0fHRG7ilcmcQpY1fxb+oKJ8NDN+I+sljh4/V06G0="
             }
           },
-          "WorkerScrapeLambdaVersioniQkulraWr6kryAAQc58t3DArARGYNVSW9yv51nCAgI": {
+          "WorkerScrapeLambdaVersionKeXwJPuaVA8xlfU5CsjcMCKCSFFIVzOFeIFptBjE1g": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "WorkerScrapeLambdaFunction"
               },
-              "CodeSha256": "DxDpI6tpmiEoreNeY4J4gQa98cBsifqovJqzBbexugA="
+              "CodeSha256": "p8KOeLZsUFx1xRTvnTH6YRCak83pZLt2ln0cBz2PuKE="
             }
           },
           "ApiGatewayRestApi": {
@@ -511,7 +511,7 @@
               "EnqueueScrapeLambdaPermissionApiGateway"
             ]
           },
-          "ApiGatewayDeployment1759152433058": {
+          "ApiGatewayDeployment1759343887255": {
             "Type": "AWS::ApiGateway::Deployment",
             "Properties": {
               "RestApiId": {
@@ -637,7 +637,7 @@
           "WorkerScrapeLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "WorkerScrapeLambdaVersioniQkulraWr6kryAAQc58t3DArARGYNVSW9yv51nCAgI"
+              "Ref": "WorkerScrapeLambdaVersionKeXwJPuaVA8xlfU5CsjcMCKCSFFIVzOFeIFptBjE1g"
             },
             "Export": {
               "Name": "sls-autonomia-samsung-scraper-prod-WorkerScrapeLambdaFunctionQualifiedArn"
@@ -854,7 +854,7 @@
         "timeout": 120,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "WorkerScrapeLambdaVersioniQkulraWr6kryAAQc58t3DArARGYNVSW9yv51nCAgI"
+        "versionLogicalId": "WorkerScrapeLambdaVersionKeXwJPuaVA8xlfU5CsjcMCKCSFFIVzOFeIFptBjE1g"
       }
     },
     "resources": {
@@ -903,7 +903,7 @@
       "package": {
         "individually": true,
         "artifactsS3KeyDirname": "serverless/autonomia-samsung-scraper/prod/code-artifacts",
-        "artifactDirectoryName": "serverless/autonomia-samsung-scraper/prod/1759152438284-2025-09-29T13:27:18.284Z"
+        "artifactDirectoryName": "serverless/autonomia-samsung-scraper/prod/1759343891783-2025-10-01T18:38:11.783Z"
       },
       "functions": {
         "$ref": "$[\"service\"][\"functions\"]"
@@ -916,7 +916,7 @@
   },
   "package": {
     "individually": true,
-    "artifactDirectoryName": "serverless/autonomia-samsung-scraper/prod/1759152438284-2025-09-29T13:27:18.284Z",
+    "artifactDirectoryName": "serverless/autonomia-samsung-scraper/prod/1759343891783-2025-10-01T18:38:11.783Z",
     "artifact": ""
   }
 }
